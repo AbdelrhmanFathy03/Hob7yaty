@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21151a">
+
+<title>Our Story — Abdo & Dodo</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+--ink:#49352f;
+--cream:#fff3df;
+--rose:#e9a6a1;
+--gold:#c69b62;
+--dark:#21151a;
+}
+
+* {
+box-sizing:border-box;
+}
+
+html {
+scroll-behavior:smooth;
+}
+
+body {
+margin:0;
+background:radial-gradient(circle at top,#493039,#171116 70%);
+color:var(--ink);
+font-family:Cairo,sans-serif;
+min-height:100vh;
+padding:22px 12px 70px;
+}
+
+.wrap {
+max-width:520px;
+margin:auto;
+}
+
+.top {
+color:#f7dfd2;
+text-align:center;
+margin:12px 0 20px;
+}
+
+.top small {
+letter-spacing:3px;
+color:#e8b9a9;
+}
+
+.top h1 {
+font:700 32px Amiri,serif;
+margin:5px;
+}
+
+.top p {
+font-size:12px;
+color:#d7bdb4;
+}
+
+.paper {
+position:relative;
+overflow:hidden;
+background:linear-gradient(145deg,#fff8e9,#f5e2c7);
+border:1px solid #d9bd94;
+border-radius:17px;
+padding:25px 21px;
+margin:17px 0;
+box-shadow:0 15px 40px #0006,inset 0 0 35px #d8b68b44;
+}
+
+.paper:before {
+content:"";
+position:absolute;
+inset:7px;
+border:1px solid #caa87866;
+border-radius:11px;
+pointer-events:none;
+}
+
+.eyebrow {
+font-size:10px;
+color:#a67b59;
+letter-spacing:2px;
+text-align:left;
+direction:ltr;
+}
+
+.paper h2 {
+font:700 27px Amiri,serif;
+margin:8px 0 15px;
+color:#65443b;
+}
+
+.paper p {
+font-size:13px;
+line-height:2;
+margin:8px 0;
+}
+
+.center {
+text-align:center;
+}
+
+.hero {
+padding:42px 24px;
+text-align:center;
+min-height:360px;
+display:grid;
+place-content:center;
+}
+
+.hero .heart {
+font-size:42px;
+color:#c97878;
+animation:pulse 1.5s infinite;
+}
+
+.hero h2 {
+font-size:36px;
+}
+
+.hero p {
+max-width:330px;
+margin:auto;
+}
+
+.btn {
+border:0;
+border-radius:30px;
+padding:11px 22px;
+background:linear-gradient(90deg,#e8a4a0,#f4c8a4);
+color:#593c35;
+font-family:inherit;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 5px 15px #b77c6844;
+}
+
+.counter {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:7px;
+margin:18px 0;
+}
+
+.count {
+background:#fff9ed;
+border:1px solid #e5cba6;
+border-radius:10px;
+text-align:center;
+padding:12px 3px;
+}
+
+.count b {
+display:block;
+font:700 25px Amiri;
+color:#9e6559;
+}
+
+.count span {
+font-size:10px;
+color:#987b66;
+}
+
+.gallery {
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+width:100%;
+margin:20px 0;
+}
+
+.photo {
+width:100%;
+height:250px;
+overflow:hidden;
+border-radius:13px;
+border:1px solid #d8b98e;
+background:#ead5b9;
+}
+
+.photo img {
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center;
+border-radius:12px;
+}
+
+.timeline {
+border-right:2px solid #d8ae82;
+margin:15px 8px 5px;
+padding-right:18px;
+}
+
+.event {
+position:relative;
+margin:15px 0;
+}
+
+.event:before {
+content:"❤";
+position:absolute;
+right:-27px;
+top:0;
+color:#c47c73;
+background:#fff0d9;
+}
+
+.event b {
+font-size:13px;
+color:#80574b;
+}
+
+.quote {
+direction:ltr;
+text-align:center;
+font:700 26px Amiri;
+color:#79574c;
+padding:28px 5px;
+}
+
+.envelope {
+width:180px;
+height:120px;
+margin:25px auto 10px;
+background:#e9b9a5;
+position:relative;
+border-radius:8px;
+cursor:pointer;
+box-shadow:0 8px 20px #9d776044;
+}
+
+.envelope:before {
+content:"";
+position:absolute;
+inset:0;
+background:#f4d1b8;
+clip-path:polygon(0 0,100% 0,50% 58%);
+}
+
+.envelope:after {
+content:"♥️";
+position:absolute;
+left:calc(50% - 12px);
+top:43px;
+color:#b66e6b;
+font-size:25px;
+}
+
+.letter {
+display:none;
+background:#fffaf0;
+padding:17px;
+border-radius:10px;
+margin-top:15px;
+line-height:2;
+font-size:13px;
+}
+
+.letter.show {
+display:block;
+animation:fade .6s;
+}
+
+.footer {
+text-align:center;
+color:#d9b8a9;
+font-size:11px;
+padding:25px 0;
+}
+
+/* نظام الكروت */
+
+.card {
+display:none !important;
+animation:cardShow .7s ease;
+}
+
+.card.active {
+display:block !important;
+}
+
+.card.hero.active {
+display:grid !important;
+}
+
+.card-buttons {
+display:flex;
+justify-content:center;
+gap:12px;
+margin-top:25px;
+}
+
+.card-buttons button {
+border:0;
+border-radius:30px;
+padding:11px 23px;
+background:linear-gradient(90deg,#e8a4a0,#f4c8a4);
+color:#593c35;
+font-family:inherit;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 5px 15px #b77c6844;
+}
+
+.progress {
+text-align:center;
+color:#e8b9a9;
+font-size:11px;
+margin:10px 0;
+}
+
+.music {
+position:fixed;
+bottom:14px;
+left:14px;
+border:1px solid #c89a7b;
+background:#34232a;
+color:#ffe9d9;
+border-radius:30px;
+padding:10px 15px;
+font-family:inherit;
+z-index:5;
+}
+
+@keyframes pulse {
+50% {
+transform:scale(1.18);
+}
+}
+
+@keyframes fade {
+from {
+opacity:0;
+transform:translateY(8px);
+}
+to {
+opacity:1;
+transform:none;
+}
+}
+
+@keyframes cardShow {
+from {
+opacity:0;
+transform:translateY(25px);
+}
+to {
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<header class="top">
+<small>OUR LITTLE UNIVERSE</small>
+<h1>Abdo <span style="color:#e8aaa1">♥️</span> Dodo</h1>
+<p>حكايه بدات بـ جيم ببجي ف يوم ما....</p>
+</header>
+
+<div class="progress" id="progress">
+CHAPTER 01 / 08
+</div>
+
+<!-- الكارت الأول -->
+
+<section class="paper hero card active">
+
+<div class="heart">♥️</div>
+
+<div class="eyebrow">
+CHAPTER 01 · THE BEGINNING
+</div>
+
+<h2>بداية الحكاية</h2>
+
+<p>
+في يوم عادي بدأ أجمل شيء في حياتي…
+ومن يومها وإنتي بقيتي الحكاية الحلوة
+اللي بتمنى متخلصش أبدًا.
+</p>
+
+<p style="margin-top:18px">
+هدى دي حكايتنا…
+وكل صفحة فيها ليها مكان خاص في قلبي.
+</p>
+
+<button class="btn" onclick="nextCard()">
+ابدئي رحلتنا ↓
+</button>
+
+</section>
+
+<!-- الكارت الثاني -->
+
+<section class="paper card" id="days">
+
+<div class="eyebrow">
+CHAPTER 02 · OUR TIME
+</div>
+
+<h2>عداد حبنا 🥰</h2>
+
+<p>
+كل يوم عدى وإنتي في حياتي
+هو ذكرى تستاهل تتحفظ.
+</p>
+
+<div class="counter">
+
+<div class="count">
+<b id="daysN">0</b>
+<span>يوم</span>
+</div>
+
+<div class="count">
+<b id="hoursN">0</b>
+<span>ساعة</span>
+</div>
+
+<div class="count">
+<b id="minsN">0</b>
+<span>دقيقة</span>
+</div>
+
+<div class="count">
+<b id="secsN">0</b>
+<span>ثانية</span>
+</div>
+
+</div>
+
+<p class="center" style="color:#a87960">
+من 24 / 8 / 2023 وإلى الأبد ♥️
+</p>
+
+<div class="card-buttons">
+<button onclick="prevCard()">→ السابق</button>
+<button onclick="nextCard()">التالي←</button>
+</div>
+
+</section>
+
+<!-- الكارت الثالث -->
+
+<section class="paper card">
+
+<div class="eyebrow">
+CHAPTER 03 · OUR MEMORIES
+</div>
+
+<h2>Memories Gallery</h2>
+
+<div class="gallery">
+
+<div class="photo">
+<img src="IMG_2030.png" alt="Our Memory 1">
+</div>
+
+<div class="photo">
+<img src="IMG_2020.jpeg" alt="Our Memory 2">
+</div>
+
+<div class="photo">
+<img src="IMG_2053.jpeg" alt="Our Memory 3">
+</div>
+
+<div class="photo">
+<img src="IMG_2069.jpeg" alt="Our Memory 4">
+</div>
+
+</div>
+
+<div class="card-buttons">
+<button onclick="prevCard()">→السابق</button>
+<button onclick="nextCard()">التالي← </button>
+</div>
+
+</section>
+
+<!-- الكارت الرابع -->
+
+<section class="paper center card">
+
+<div class="eyebrow">
+CHAPTER 04 · A PROMISE
+</div>
+
+<h2>A Promise</h2>
+
+<div class="quote">
+You are my today<br>
+and all of my<br>
+tomorrows.
+</div>
+
+<p>
+وعد مني أفضل أختارك كل يوم،
+وأفضل أحافظ على ضحكتك
+وعلى كل حاجة حلوة بينا.🥹🫀
+</p>
+
+<div class="card-buttons">
+<button onclick="prevCard()">→السابق</button>
+<button onclick="nextCard()">التالي← </button>
+</div>
+
+</section>
+
+<!-- الكارت الخامس -->
+
+<section class="paper card">
+
+<div class="eyebrow">
+CHAPTER 05 · OUR TIMELINE
+</div>
+
+<h2>Timeline</h2>
+
+<div class="timeline">
+
+<div class="event">
+<b>24 أغسطس 2023</b>
+<p>أول يوم في حكايتنا ❤️</p>
+</div>
+
+<div class="event">
+<b>أجمل الذكريات</b>
+<p>أيام وتفاصيل صغيرة بقت عندي بالدنيا كلها.</p>
+</div>
+
+<div class="event">
+<b>النهارده</b>
+<p>لسه بنكتب حكايتنا، ولسه الجاي أجمل بإذن الله.</p>
+</div>
+
+</div>
+
+<div class="card-buttons">
+<button onclick="prevCard()">→السابق</button>
+<button onclick="nextCard()">التالي← </button>
+</div>
+
+</section>
+
+<!-- الكارت السادس -->
+
+<section class="paper center card">
+
+<div class="eyebrow">
+CHAPTER 06 · SOFT QUOTE
+</div>
+
+<h2>كلمتين من قلبي</h2>
+
+<div class="quote">
+The Story Continues
+</div>
+
+<p>
+مش مهم عدّى علينا وقت قد إيه…
+المهم إن كل يوم بيأكدلي
+إن وجودك في حياتي نعمة كبيرة.
+</p>
+
+<div class="card-buttons">
+<button onclick="prevCard()">→السابق</button>
+<button onclick="nextCard()">التالي← </button>
+</div>
+
+</section>
+
+<!-- الكارت السابع -->
+
+<section class="paper center card">
+
+<div class="eyebrow">
+CHAPTER 07 · A LITTLE SURPRISE
+</div>
+
+<h2>مفاجأة الذكرى</h2>
+
+<p>
+في رسالة صغيرة مستنياكي…
+افتحي الظرف ♥️
+</p>
+
+<div class="envelope"
+onclick="document.querySelector('#secret').classList.toggle('show')">
+</div>
+
+<div class="letter" id="secret">
+
+كل سنة وإنتي أجمل صدفة وأحلى اختيار في حياتي
+
+عايزك تعرفي إنك مش مجرد حبيبة في حياتي، إنتي حتة من قلبي وروحي، وإنتي أجمل تفاصيل أيامي وأحلى حاجة بتخليني أبتسم من غير سبب. وجودك جنبي بيخلّي الدنيا أحن وأجمل، وصوتك وضحكتك وكلامك كلهم حاجات بتسعد قلبي بطريقة مش هعرف أوصفهالك مهما اتكلمت.
+
+كل يوم بيعدي بحس إني بحبك أكتر من اليوم اللي قبله، وبكتشف فيكي حاجات تخليني أتعلق بيكي أكتر وأتمسك بيكي أكتر. نفسي أفضل الشخص اللي يطمن قلبك ويهون عليكي الدنيا ويكون سبب في ضحكتك، ونفسي أعيش معاكي تفاصيل كتير ونصنع ذكريات تفضل محفورة في قلوبنا العمر كله.
+
+ولو خيروني بين كل حلو في الدنيا وبينك، هختارك إنتِ من غير تفكير، لأن مفيش حاجة في الدنيا ممكن تعوض وجودك في حياتي.
+
+بحبك يا هدى حب أكبر من الكلام، وربنا يديمك في حياتي ويفضل قلبنا قريب من بعض، ونفضل نختار بعض كل يوم وكأنها أول مرة.
+
+إنتي حكاية قلبي وأجمل فصول عمري، ونفسي آخر صفحة في حكايتنا تكون مكتوب فيها إننا فضلنا مع بعض طول العمر ❤️🫂
+
+<br><br>
+
+<b>😋🫀Love You Soo Much</b>
+
+</div>
+
+<div class="card-buttons">
+<button onclick="prevCard()">→السابق</button>
+<button onclick="nextCard()">التالي← </button>
+</div>
+
+</section>
+
+<!-- الكارت الثامن -->
+
+<section class="paper center card">
+
+<div class="eyebrow">
+CHAPTER 08 · FOREVER LETTER
+</div>
+
+<h2>Forever Letter</h2>
+
+<p>إلى ثغنونتي…</p>
+
+<p>
+لو رجع بيا الزمن لنفس اليوم،
+هختار أبدأ الحكاية من جديد.
+
+مش علشان كل الأيام كانت مثالية،
+لكن علشان إنتي جزء من أجمل تفاصيلها.
+
+أتمنى نفضل سند لبعض،
+ونفرح لبعض،
+ونحقق أحلامنا ونفضل فاكرين
+دايمًا أول يوم جمعنا.
+</p>
+
+<p class="center" style="font-weight:700;color:#a46c62">
+بحبك ياست البنات ♥️
+</p>
+
+<div class="card-buttons">
+<button onclick="prevCard()">السابق→ </button>
+<button onclick="restartCards()">إعادة الحكاية ♥️</button>
+</div>
+
+</section>
+
+<footer class="footer">
+معمول بكل حب من بوده قلبك 🤭😍
+</footer>
+
+</main>
+
+<!-- الموسيقى -->
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+♫ تشغيل الموسيقى
+</button>
+
+<audio id="song" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// التنقل بين الكروت
+
+let currentCard = 0;
+
+const cards = document.querySelectorAll('.card');
+
+function showCard(index) {
+
+cards.forEach(card => {
+card.classList.remove('active');
+});
+
+cards[index].classList.add('active');
+
+currentCard = index;
+
+document.getElementById('progress').textContent =
+'CHAPTER ' + String(index + 1).padStart(2,'0') +
+' / ' + String(cards.length).padStart(2,'0');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+
+function nextCard() {
+
+if(currentCard < cards.length - 1) {
+showCard(currentCard + 1);
+}
+
+}
+
+function prevCard() {
+
+if(currentCard > 0) {
+showCard(currentCard - 1);
+}
+
+}
+
+function restartCards() {
+showCard(0);
+}
+
+// عداد العلاقة
+
+const start = new Date(2023,7,24,0,0,0);
+
+function tick() {
+
+let s = Math.max(
+0,
+Math.floor((Date.now()-start)/1000)
+);
+
+let d = Math.floor(s/86400);
+
+s %= 86400;
+
+let h = Math.floor(s/3600);
+
+s %= 3600;
+
+let m = Math.floor(s/60);
+
+s %= 60;
+
+document.getElementById('daysN').textContent=d;
+document.getElementById('hoursN').textContent=h;
+document.getElementById('minsN').textContent=m;
+document.getElementById('secsN').textContent=s;
+
+}
+
+tick();
+
+setInterval(tick,1000);
+
+// تشغيل الموسيقى
+
+function toggleMusic() {
+
+const a = document.getElementById('song');
+const btn = document.getElementById('musicBtn');
+
+if(a.paused) {
+
+a.play().then(() => {
+btn.textContent='♫ إيقاف الموسيقى';
+}).catch(() => {
+alert('تأكد إن ملف song.mp3 موجود في فولدر الموقع ❤️');
+});
+
+} else {
+
+a.pause();
+btn.textContent='♫ تشغيل الموسيقى';
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
